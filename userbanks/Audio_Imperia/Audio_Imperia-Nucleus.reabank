@@ -1,6 +1,17 @@
 //----------------------------------------------------------------------------
 // Source: Lenard Stockfisch (FishingForSound)
 // https://github.com/jtackaberry/reaticulate/issues/132
+//
+// Updates by ctrl-english (December 2026):
+// - Fixed internal name of the 10 Violas bank (was "AI NCL 16 Violas")
+// - Soloists renumbered 01-08: added 04 Solo Clarinet and 06 Solo Bassoon,
+//   Solo Oboe -> 05, Solo Trumpet -> 07, Solo French Horn -> 08
+// - Added 02 Celeste and 03 Tubular Bells (05 Percussion), 01 Harp (07 Harp)
+// - Added 01 16 Violins II (for multi-instrument Kontakt instances running
+//   the same 16 Violins patch on two channels, cf. reaticulate issue #105)
+// - Renamed 01 16 Violins to 01 16 Violins I (clones of 03 6 Celli and
+//   01 16 Violins II point to 01 16 Violins I)
+// All original bank UUIDs are preserved.
 //===========================================================================
 
 //! g="Audio Imperia/Nucleus/01 Soloists" n="01 Solo Violin"
@@ -21,22 +32,32 @@ Bank * * AI NCL Solo Cello
 //! id=c3bc0132-32fe-4eec-89dc-81252061512e
 Bank * * AI NCL Solo Flute
 
-//! g="Audio Imperia/Nucleus/01 Soloists" n="04 Solo Oboe"
+//! g="Audio Imperia/Nucleus/01 Soloists" n="04 Solo Clarinet"
+//! clone="Audio Imperia/Nucleus/01 Soloists/01 Solo Violin"
+//! id=6a1f0d32-1111-4e61-9b7f-0a1e2d3c4b01
+Bank * * AI NCL Solo Clarinet
+
+//! g="Audio Imperia/Nucleus/01 Soloists" n="05 Solo Oboe"
 //! clone="Audio Imperia/Nucleus/01 Soloists/01 Solo Violin"
 //! id=0ed40491-9d33-4e0a-8bfd-c42e51723449
 Bank * * AI NCL Solo Oboe
 
-//! g="Audio Imperia/Nucleus/01 Soloists" n="05 Solo Trumpet"
+//! g="Audio Imperia/Nucleus/01 Soloists" n="06 Solo Bassoon"
+//! clone="Audio Imperia/Nucleus/01 Soloists/01 Solo Violin"
+//! id=6a1f0d32-1111-4e61-9b7f-0a1e2d3c4b02
+Bank * * AI NCL Solo Bassoon
+
+//! g="Audio Imperia/Nucleus/01 Soloists" n="07 Solo Trumpet"
 //! clone="Audio Imperia/Nucleus/01 Soloists/01 Solo Violin"
 //! id=ed270513-6cb8-411b-b485-79ac0b0209dd
 Bank * * AI NCL Solo Trumpet
 
-//! g="Audio Imperia/Nucleus/01 Soloists" n="06 Solo French Horn"
+//! g="Audio Imperia/Nucleus/01 Soloists" n="08 Solo French Horn"
 //! clone="Audio Imperia/Nucleus/01 Soloists/01 Solo Violin"
 //! id=83bf348f-008b-411f-b4d4-cbcbe198483e
 Bank * * AI NCL Solo Horn
 
-//! g="Audio Imperia/Nucleus/02 Strings" n="01 16 Violins"
+//! g="Audio Imperia/Nucleus/02 Strings" n="01 16 Violins I"
 //! id=befc57c5-8e10-4067-8d1c-b0bbca3c4264
 Bank * * AI NCL 16 Violins
 //!c=legato i=legato o=note:12
@@ -52,7 +73,7 @@ Bank * * AI NCL 16 Violins
 
 //! g="Audio Imperia/Nucleus/02 Strings" n="02 10 Violas"
 //! id=e6b89b01-270d-4fb4-9258-920930ab1f07
-Bank * * AI NCL 16 Violas
+Bank * * AI NCL 10 Violas
 //! c=long i=note-whole o=note:12
 1 Sustained
 //!c=short i=spiccato o=note:13
@@ -63,7 +84,7 @@ Bank * * AI NCL 16 Violas
 11 Tremolo
 
 //! g="Audio Imperia/Nucleus/02 Strings" n="03 6 Celli"
-//! clone="Audio Imperia/Nucleus/02 Strings/01 16 Violins"
+//! clone="Audio Imperia/Nucleus/02 Strings/01 16 Violins I"
 //! id=7dc754a9-25d5-45b1-bd67-4f14d6aaddad
 Bank * * AI NCL 6 Celli
 
@@ -86,6 +107,11 @@ Bank * * AI NCL 6Cll + 4DblBss 8va
 //! clone="Audio Imperia/Nucleus/02 Strings/02 10 Violas"
 //! id=4462f10e-f231-4a39-acf6-23f06493cb07
 Bank * * AI NCL Full Ens
+
+//! g="Audio Imperia/Nucleus/02 Strings" n="01 16 Violins II"
+//! clone="Audio Imperia/Nucleus/02 Strings/01 16 Violins I"
+//! id=6a1f0d32-1111-4e61-9b7f-0a1e2d3c4b20
+Bank * * AI NCL 16 Violins II
 
 //! g="Audio Imperia/Nucleus/03 Brass" n="01 3 Trumpets"
 //! id=8f555e48-c82c-48a5-bfcd-93918171f4e0
@@ -191,6 +217,24 @@ Bank * * AI NCL Timpani
 //! c=fx i=crescendo o=note:16
 5 Crescendo Roll 3s
 
+//! g="Audio Imperia/Nucleus/05 Percussion" n="02 Celeste"
+//! id=6a1f0d32-1111-4e61-9b7f-0a1e2d3c4b10
+Bank * * AI NCL Celeste
+//! c=long i=note-whole o=note:12
+1 Sustained
+//! c=long i=note-whole o=note:13
+2 Sustained with Pedal
+//! c=short i=staccato o=note:14
+42 Staccato
+
+//! g="Audio Imperia/Nucleus/05 Percussion" n="03 Tubular Bells"
+//! id=6a1f0d32-1111-4e61-9b7f-0a1e2d3c4b13
+Bank * * AI NCL Tubular Bells
+//! c=short i=staccato o=note:12
+1 Open Hit
+//! c=short i=staccato o=note:13
+2 Muted Hit
+
 //! g="Audio Imperia/Nucleus/06 Choir" n="01 5 Sopranos"
 //! id=8b18fcd9-0777-4e28-add8-084ed358e5b4
 Bank * * AI NCL 5 Sopranos
@@ -220,3 +264,13 @@ Bank * * AI NCL 5 Basses
 //! clone="Audio Imperia/Nucleus/06 Choir/01 5 Sopranos"
 //! id=65855357-99b4-4527-a9cd-e359d0d00231
 Bank * * AI NCL Full Choir
+
+//! g="Audio Imperia/Nucleus/07 Harp" n="01 Harp"
+//! id=6a1f0d32-1111-4e61-9b7f-0a1e2d3c4b11
+Bank * * AI NCL Harp
+//! c=long o=note:12
+1 Normale (Plucked)
+//! c=long o=note:13
+2 Normale (Slid)
+//! c=long i=note-whole o=note:14
+10 Flageolet
